@@ -77,8 +77,11 @@ offers to install it. The file is stored with CRLF line endings (`.gitattributes
   then serve the folder, for example with `python -m http.server 8000`.
 - Templates are rebuilt with `python tools/build_templates.py` (openpyxl).
 - To check a deploy: `gh run watch`, then compare `version.txt` on the live site with
-  `git rev-parse HEAD`. A deploy-pages step once failed with "No artifacts named github-pages";
-  re-running the job (`gh run rerun <id>`) fixed it.
+  `git rev-parse HEAD`. deploy-pages sometimes fails with "No artifacts named github-pages"
+  (a GitHub-side delay; it silently lost a staff upload on 30 Nov 2026). Since 2 Dec the workflow
+  waits 45 s and retries once; if a run still fails, `gh run rerun <id>`.
+- The Calendar has no Exam rows since 2 Dec 2026 (owner's request); those weeks show as Semester
+  Break. The `Exam` type and exam mode still work if rows are added back.
 - Screenshots: if the browser pane is hidden, or you use `--virtual-time-budget`, CSS
   animations freeze. Use headless Chrome in real time over CDP instead, with
   `--remote-debugging-port`, a wait in milliseconds, then `Page.captureScreenshot`.
