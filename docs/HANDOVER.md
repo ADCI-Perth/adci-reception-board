@@ -1,4 +1,4 @@
-# ADCI Reception Board: handover (state as of 23 Nov 2026)
+# ADCI Reception Board: handover (state as of 2 Dec 2026)
 
 For whoever maintains the board next, person or AI. The staff guide is [README.md](../README.md).
 This page covers how it is built, how to work on it, and what is still open.
@@ -100,11 +100,17 @@ offers to install it. The file is stored with CRLF line endings (`.gitattributes
 - Colleagues' GitHub usernames for `data/notice-posters.txt`.
 - Optional: larger versions of the low-resolution photos `ds2.jpg` (612 px) and
   `orientation4.jpg` (572 px).
+- Gaps the check page flags as Semester Break, to confirm with the owner: 14–18 Dec 2026 (the
+  Summer 1 exam week the owner removed), 4–8 Jan 2027, and 1–12 Feb 2027. The former exam
+  weeks (9–20 Nov 2026, 7–18 Jun 2027, 8–19 Nov 2027) are now break on purpose.
 
 ## Recent history
 
 | Commit | Change |
 |---|---|
+| 50c6f24 / 07bf273 | Exam rows removed from the Calendar (owner's request); Pages deploy retries once |
+| 5ec0c2f | Owner's Calendar upload (summer exam weeks removed); its deploy failed and is included in 50c6f24 |
+| 6356c6f | This handover page |
 | 1bdb335 / 683764a | Compressed the remaining videos; added the drag-and-drop compress tool and README steps |
 | 383662e | Data-1, Data-2 and Hacking-3 compressed to 1080p (61 MB to 14 MB) |
 | 43475a6 | Carousel preloads and waits for slides; campus photos resized (16 MB to 5 MB) |
@@ -112,4 +118,4 @@ offers to install it. The file is stored with CRLF line endings (`.gitattributes
 | a855019 / 5e60970 | Notices posted via GitHub Issues |
 | bd4dbed | QR card moved left, notice board moved right; "Student System" heading |
 | f73454f | Whole photos shown on a blurred fill |
-| 96c5877 / 34ed6e7 | Ring progress indicator, stock media, uppercase hub title, summer week 4 as exam week |
+| 96c5877 / 34ed6e7 | Ring progress indicator, stock media, uppercase hub title, summer week 4 as exam week (later removed) |
