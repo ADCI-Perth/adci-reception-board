@@ -100,14 +100,14 @@ offers to install it. The file is stored with CRLF line endings (`.gitattributes
 - Colleagues' GitHub usernames for `data/notice-posters.txt`.
 - Optional: larger versions of the low-resolution photos `ds2.jpg` (612 px) and
   `orientation4.jpg` (572 px).
-- Gaps the check page flags as Semester Break, to confirm with the owner: 14–18 Dec 2026 (the
-  Summer 1 exam week the owner removed), 4–8 Jan 2027, and 1–12 Feb 2027. The former exam
+- Gaps the check page flags as Semester Break, to confirm with the owner: 4–8 Jan 2027, and 1–12 Feb 2027. The former exam
   weeks (9–20 Nov 2026, 7–18 Jun 2027, 8–19 Nov 2027) are now break on purpose.
 
 ## Recent history
 
 | Commit | Change |
 |---|---|
+| (2 Dec) | 14–18 Dec 2026 added as Summer 1 Week 4 |
 | 50c6f24 / 07bf273 | Exam rows removed from the Calendar (owner's request); Pages deploy retries once |
 | 5ec0c2f | Owner's Calendar upload (summer exam weeks removed); its deploy failed and is included in 50c6f24 |
 | 6356c6f | This handover page |
