@@ -77,13 +77,19 @@ function renderTicker(el, items) {
     if (!el) return;
     el.innerHTML = items.map((t, k) => (k === 0 ? `<b>${escapeHtml(t)}</b>` : `<span>${highlightEmails(escapeHtml(t))}</span>`))
         .join('<em>◆</em>');
-    // Constant reading speed: the run travels the screen width plus its own width.
-    const fit = () => {
+    // Constant reading speed: the run travels the screen width plus its own width. The duration is
+    // worked out once the fonts have loaded and only then is the scroll started, because changing
+    // the duration of a running animation makes it jump.
+    el.style.animationName = 'none';
+    el.style.transform = 'translateX(100vw)';
+    const go = () => {
         const distance = window.innerWidth + el.offsetWidth;
         el.style.animationDuration = `${Math.max(20, Math.round(distance / TICKER_PX_PER_S))}s`;
+        el.style.transform = '';
+        el.style.animationName = '';
     };
-    fit();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit).catch(() => {});
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go, go);
+    else go();
 }
 
 /* ---------- rooms strip ---------- */

@@ -57,6 +57,11 @@ reception PC.
   - Right column: the hub (today's classes or a mode card), the countdown and the notice board.
   - Footer: the ticker (banner, then notices, then the standing line in `standingTicker` in
     `assets/js/board/content.js`: "Have a complaint or feedback? Email grievances@adci.edu.au").
+- **World map** (`assets/js/board/widgets/map.js`): drawn on one `<canvas>` with the d3 v3
+  orthographic projection at ~30 fps (the Datamaps script is only used for its world data). The
+  old SVG version redrew 177 country paths every frame and made the ticker stutter on slow PCs.
+- **Ticker** runs on its own compositor layer (`will-change: transform`); its duration is set
+  before the scroll starts, after fonts load.
 - **Live classes** show a heartbeat dot on the LIVE NOW tag and the room "In use" dot only (not
   the card or the header badge), plus a progress bar and "% · hour/total HRS".
 
@@ -108,6 +113,7 @@ offers to install it. The file is stored with CRLF line endings (`.gitattributes
 
 | Commit | Change |
 |---|---|
+| (4 Dec) | Canvas world map (less than half the CPU); smoother ticker; green email pill |
 | (4 Dec) | Ticker always ends with the grievances@adci.edu.au line |
 | (2 Dec) | 14–18 Dec 2026 added as Summer 1 Week 4 |
 | 50c6f24 / 07bf273 | Exam rows removed from the Calendar (owner's request); Pages deploy retries once |
