@@ -3,6 +3,7 @@
 import { DEFAULT_NOTICE } from '../core/boarddata.js';
 import { formatLong, daysBetween } from '../core/dates.js';
 import { escapeHtml } from './util.js';
+import { standingTicker } from './content.js';
 
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 const NO_COUNTDOWN = ['teaching', 'orientation', 'summer'];
@@ -11,7 +12,7 @@ const TICKER_PX_PER_S = 110;
 /* ---------- pure helpers ---------- */
 
 export function tickerItems(bannerText, notices) {
-    return [bannerText, ...(notices || []).map(n => (n.message ? `${n.title} — ${n.message}` : n.title))];
+    return [bannerText, ...(notices || []).map(n => (n.message ? `${n.title} — ${n.message}` : n.title)), ...standingTicker];
 }
 
 export const dayCountText = n => `${n} day${n === 1 ? '' : 's'}`;

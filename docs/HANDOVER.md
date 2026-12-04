@@ -55,7 +55,8 @@ reception PC.
     Christmas).
   - Centre: the carousel stage and the "Rooms right now" strip.
   - Right column: the hub (today's classes or a mode card), the countdown and the notice board.
-  - Footer: the ticker.
+  - Footer: the ticker (banner, then notices, then the standing line in `standingTicker` in
+    `assets/js/board/content.js`: "Have a complaint? Email grievances@adci.edu.au").
 - **Live classes** show a heartbeat dot on the LIVE NOW tag and the room "In use" dot only (not
   the card or the header badge), plus a progress bar and "% · hour/total HRS".
 
@@ -107,6 +108,7 @@ offers to install it. The file is stored with CRLF line endings (`.gitattributes
 
 | Commit | Change |
 |---|---|
+| (4 Dec) | Ticker always ends with the grievances@adci.edu.au line |
 | (2 Dec) | 14–18 Dec 2026 added as Summer 1 Week 4 |
 | 50c6f24 / 07bf273 | Exam rows removed from the Calendar (owner's request); Pages deploy retries once |
 | 5ec0c2f | Owner's Calendar upload (summer exam weeks removed); its deploy failed and is included in 50c6f24 |

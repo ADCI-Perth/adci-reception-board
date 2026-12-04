@@ -43,3 +43,8 @@ export function christmasLines(year) {
         `Enjoy a safe and happy holiday season — see you in ${year + 1}!`
     ];
 }
+
+// Always runs at the end of the ticker, after the banner and any notices.
+export const standingTicker = [
+    'Have a complaint? Email grievances@adci.edu.au',
+];

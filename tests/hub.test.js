@@ -4,14 +4,16 @@ import { tickerItems, dayCountText, calTile, showsCountdown } from '../assets/js
 import { classStatuses, sentenceCase, dateRange, pickTips } from '../assets/js/board/hub.js';
 import { welcomeLines, christmasLines } from '../assets/js/board/content.js';
 
-test('tickerItems: banner only when there are no notices', () => {
-  assert.deepEqual(tickerItems('WELCOME TO ADCI', []), ['WELCOME TO ADCI']);
-  assert.deepEqual(tickerItems('WELCOME TO ADCI', undefined), ['WELCOME TO ADCI']);
+const COMPLAINTS = 'Have a complaint? Email grievances@adci.edu.au';
+
+test('tickerItems: banner and the standing complaints line when there are no notices', () => {
+  assert.deepEqual(tickerItems('WELCOME TO ADCI', []), ['WELCOME TO ADCI', COMPLAINTS]);
+  assert.deepEqual(tickerItems('WELCOME TO ADCI', undefined), ['WELCOME TO ADCI', COMPLAINTS]);
 });
 
-test('tickerItems: banner then "title — message", title alone when no message', () => {
+test('tickerItems: banner, "title — message" (title alone when no message), then the complaints line', () => {
   const notices = [{ title: 'Census date', message: 'Last day to withdraw' }, { title: 'Library open', message: '' }];
-  assert.deepEqual(tickerItems('EXAM WEEK', notices), ['EXAM WEEK', 'Census date — Last day to withdraw', 'Library open']);
+  assert.deepEqual(tickerItems('EXAM WEEK', notices), ['EXAM WEEK', 'Census date — Last day to withdraw', 'Library open', COMPLAINTS]);
 });
 
 test('dayCountText: singular and plural', () => {
