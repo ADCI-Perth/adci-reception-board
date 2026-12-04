@@ -46,5 +46,5 @@ export function christmasLines(year) {
 
 // Always runs at the end of the ticker, after the banner and any notices.
 export const standingTicker = [
-    'Have a complaint? Email grievances@adci.edu.au',
+    'Have a complaint or feedback? Email grievances@adci.edu.au',
 ];

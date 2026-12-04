@@ -69,9 +69,13 @@ export function startNotices(cardEls, tickerEl, notices, bannerText, intervalMs 
     renderTicker(tickerEl, tickerItems(bannerText, notices || []));
 }
 
+// Email addresses in ticker text get a highlighted chip so they stand out. Input is already escaped.
+const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+export const highlightEmails = escaped => escaped.replace(EMAIL, m => `<strong class="mail"><i>✉</i>${m}</strong>`);
+
 function renderTicker(el, items) {
     if (!el) return;
-    el.innerHTML = items.map((t, k) => (k === 0 ? `<b>${escapeHtml(t)}</b>` : `<span>${escapeHtml(t)}</span>`))
+    el.innerHTML = items.map((t, k) => (k === 0 ? `<b>${escapeHtml(t)}</b>` : `<span>${highlightEmails(escapeHtml(t))}</span>`))
         .join('<em>◆</em>');
     // Constant reading speed: the run travels the screen width plus its own width.
     const fit = () => {

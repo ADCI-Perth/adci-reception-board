@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { tickerItems, dayCountText, calTile, showsCountdown } from '../assets/js/board/panels.js';
+import { tickerItems, dayCountText, calTile, showsCountdown, highlightEmails } from '../assets/js/board/panels.js';
 import { classStatuses, sentenceCase, dateRange, pickTips } from '../assets/js/board/hub.js';
 import { welcomeLines, christmasLines } from '../assets/js/board/content.js';
 
-const COMPLAINTS = 'Have a complaint? Email grievances@adci.edu.au';
+const COMPLAINTS = 'Have a complaint or feedback? Email grievances@adci.edu.au';
 
 test('tickerItems: banner and the standing complaints line when there are no notices', () => {
   assert.deepEqual(tickerItems('WELCOME TO ADCI', []), ['WELCOME TO ADCI', COMPLAINTS]);
@@ -14,6 +14,12 @@ test('tickerItems: banner and the standing complaints line when there are no not
 test('tickerItems: banner, "title — message" (title alone when no message), then the complaints line', () => {
   const notices = [{ title: 'Census date', message: 'Last day to withdraw' }, { title: 'Library open', message: '' }];
   assert.deepEqual(tickerItems('EXAM WEEK', notices), ['EXAM WEEK', 'Census date — Last day to withdraw', 'Library open', COMPLAINTS]);
+});
+
+test('highlightEmails: wraps each email address in a mail chip, leaves other text alone', () => {
+  assert.equal(highlightEmails('Have a complaint or feedback? Email grievances@adci.edu.au'),
+    'Have a complaint or feedback? Email <strong class="mail"><i>✉</i>grievances@adci.edu.au</strong>');
+  assert.equal(highlightEmails('No address here &amp; more'), 'No address here &amp; more');
 });
 
 test('dayCountText: singular and plural', () => {

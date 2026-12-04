@@ -163,6 +163,8 @@ body.xmas #header{background:linear-gradient(100deg,#3b0710 0%,#7a0e1c 55%,#002b
 body.xmas #ticker-bar .tag{color:#fff}
 #ticker-bar .run{white-space:nowrap;padding-left:30px;display:inline-block;animation:ticker-scroll 60s linear infinite;font:600 19px Inter;letter-spacing:.3px}
 #ticker-bar .run b{color:var(--accent);font-weight:700}
+#ticker-bar .run .mail{display:inline-flex;align-items:center;gap:8px;margin-left:8px;padding:3px 14px;border-radius:999px;background:var(--accent);color:var(--navy-deep);font:800 19px 'JetBrains Mono';letter-spacing:.5px;box-shadow:0 0 14px rgba(0,210,255,.45)}
+#ticker-bar .run .mail i{font-style:normal;font-size:18px}
 #ticker-bar .run em{font-style:normal;opacity:.35;margin:0 22px}
 
 

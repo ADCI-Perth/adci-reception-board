@@ -56,7 +56,7 @@ reception PC.
   - Centre: the carousel stage and the "Rooms right now" strip.
   - Right column: the hub (today's classes or a mode card), the countdown and the notice board.
   - Footer: the ticker (banner, then notices, then the standing line in `standingTicker` in
-    `assets/js/board/content.js`: "Have a complaint? Email grievances@adci.edu.au").
+    `assets/js/board/content.js`: "Have a complaint or feedback? Email grievances@adci.edu.au").
 - **Live classes** show a heartbeat dot on the LIVE NOW tag and the room "In use" dot only (not
   the card or the header badge), plus a progress bar and "% · hour/total HRS".
 
