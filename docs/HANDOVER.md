@@ -1,4 +1,4 @@
-# ADCI Reception Board: handover (state as of 2 Dec 2026)
+# ADCI Reception Board: handover (state as of 15 Dec 2026)
 
 For whoever maintains the board next, person or AI. The staff guide is [README.md](../README.md).
 This page covers how it is built, how to work on it, and what is still open.
@@ -78,7 +78,7 @@ offers to install it. The file is stored with CRLF line endings (`.gitattributes
 
 ## Working on it
 
-- Run the tests with `npm test`: 102 pass, using Node's built-in test runner on `tests/**/*.test.js`.
+- Run the tests with `npm test`: 103 pass, using Node's built-in test runner on `tests/**/*.test.js`.
 - To preview locally, run `node tools/build-media-manifest.mjs .` (the manifest is gitignored),
   then serve the folder, for example with `python -m http.server 8000`.
 - Templates are rebuilt with `python tools/build_templates.py` (openpyxl).
@@ -106,6 +106,8 @@ offers to install it. The file is stored with CRLF line endings (`.gitattributes
 - Colleagues' GitHub usernames for `data/notice-posters.txt`.
 - Optional: larger versions of the low-resolution photos `ds2.jpg` (612 px) and
   `orientation4.jpg` (572 px).
+- Summer 2 2026-27 timetable rows: check each class's From/To dates before 11 Jan 2027. A To date
+  earlier than the real last class makes the board show "No classes today" (happened 15 Dec).
 - Gaps the check page flags as Semester Break, to confirm with the owner: 4–8 Jan 2027, and 1–12 Feb 2027. The former exam
   weeks (9–20 Nov 2026, 7–18 Jun 2027, 8–19 Nov 2027) are now break on purpose.
 
@@ -113,9 +115,10 @@ offers to install it. The file is stored with CRLF line endings (`.gitattributes
 
 | Commit | Change |
 |---|---|
-| (4 Dec) | Canvas world map (less than half the CPU); smoother ticker; green email pill |
-| (4 Dec) | Ticker always ends with the grievances@adci.edu.au line |
-| (2 Dec) | 14–18 Dec 2026 added as Summer 1 Week 4 |
+| 9e89b3f | Timetable: ORG303 and CYB306 extended to 17 Dec 2026 (board showed "no classes" on 15 Dec) |
+| 0759444 / e56ecb5 | Canvas world map (less than half the CPU); smoother ticker; green email pill |
+| aed729b / 28fad16 | Ticker always ends with "Have a complaint or feedback? Email grievances@adci.edu.au" (email shown as a pill) |
+| 525ef2e | 14–18 Dec 2026 added as Summer 1 Week 4 |
 | 50c6f24 / 07bf273 | Exam rows removed from the Calendar (owner's request); Pages deploy retries once |
 | 5ec0c2f | Owner's Calendar upload (summer exam weeks removed); its deploy failed and is included in 50c6f24 |
 | 6356c6f | This handover page |
