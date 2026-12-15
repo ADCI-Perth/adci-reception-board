@@ -106,15 +106,17 @@ offers to install it. The file is stored with CRLF line endings (`.gitattributes
 - Colleagues' GitHub usernames for `data/notice-posters.txt`.
 - Optional: larger versions of the low-resolution photos `ds2.jpg` (612 px) and
   `orientation4.jpg` (572 px).
-- Summer 2 2026-27 timetable rows: check each class's From/To dates before 11 Jan 2027. A To date
-  earlier than the real last class makes the board show "No classes today" (happened 15 Dec).
-- Gaps the check page flags as Semester Break, to confirm with the owner: 4–8 Jan 2027, and 1–12 Feb 2027. The former exam
+- When a term changes length, update both files: add the week in `Calendar.xlsx` and move each
+  class's To date in `Timetable.xlsx`. A To date earlier than the real last class makes the board
+  show "No classes today" (happened 15 Dec).
+- Gaps the check page flags as Semester Break, to confirm with the owner: 4–8 Jan 2027, and 8–12 Feb 2027. The former exam
   weeks (9–20 Nov 2026, 7–18 Jun 2027, 8–19 Nov 2027) are now break on purpose.
 
 ## Recent history
 
 | Commit | Change |
 |---|---|
+| a65939d | Summer 2 Week 4 added (1–5 Feb 2027); SEC101 and CYB201 extended to 4 Feb |
 | 9e89b3f | Timetable: ORG303 and CYB306 extended to 17 Dec 2026 (board showed "no classes" on 15 Dec) |
 | 0759444 / e56ecb5 | Canvas world map (less than half the CPU); smoother ticker; green email pill |
 | aed729b / 28fad16 | Ticker always ends with "Have a complaint or feedback? Email grievances@adci.edu.au" (email shown as a pill) |
